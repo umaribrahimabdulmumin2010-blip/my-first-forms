@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>forms</title>
+    <style>
+        /* Modern reset to handle sizing correctly */
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: rgb(167, 207, 243);
+            font-family: Arial, Helvetica, sans-serif;
+            margin: 0;
+            padding: 20px;
+            /* Flexbox centers the form perfectly on the screen */
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh; 
+        }
+
+        .over {
+            background-color: rgb(34, 136, 143);
+            border: 2px solid rgb(57, 152, 184);
+            color: white; /* Makes text easier to read against dark background */
+            width: 100%;
+            max-width: 600px; /* Limits size on large desktops */
+            padding: 30px;
+            border-radius: 20px;
+            text-align: center;
+        }
+
+        .over h1 {
+            margin-top: 0;
+        }
+
+        /* The Grid layout for your form fields */
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr; /* Two equal columns side-by-side */
+            gap: 20px; /* Even spacing between elements */
+            margin-bottom: 25px;
+            text-align: left; /* Aligns text cleanly above or beside inputs */
+        }
+
+        /* Each input item group wrapper */
+        .form-group {
+            display: flex;
+            flex-direction: column; /* Stacks label directly above its input field */
+            gap: 5px;
+        }
+
+        /* Custom rule to make the "Profession" field take up the full row width */
+        .full-width {
+            grid-column: span 2;
+        }
+
+        .form-group input {
+            padding: 8px 12px;
+            border-radius: 6px;
+            border: 1px solid #ccc;
+            font-size: 14px;
+            width: 100%;
+        }
+
+        /* Submit button styling */
+        input[type="submit"] {
+            background-color: white;
+            color: black;
+            border: none;
+            padding: 10px 25px;
+            font-size: 15px;
+            font-weight: bold;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        input[type="submit"]:hover {
+            background-color: #e0e0e0;
+        }
+    </style>
+</head>
+<body>
+    <div class="over"> 
+        <h1>Welcome to forms</h1>
+        <p>Here is a little form we would like you to fill</p>
+        
+        <form action="" class="form">
+            <div class="form-grid">
+                <!-- Group 1: Name -->
+                <div class="form-group">
+                    <label for="name">Name:</label>
+                    <input type="text" id="name" name="name" required>
+                </div>
+                
+                <!-- Group 2: Email -->
+                <div class="form-group">
+                    <label for="email">Email:</label>
+                    <input type="email" id="email" name="email" required>
+                </div> 
+                
+                <!-- Group 3: Password -->
+                <div class="form-group">
+                    <label for="password">Password:</label>
+                    <input id="password" name="password" type="password" required>
+                </div>
+                
+                <!-- Group 4: Phone -->
+                <div class="form-group">
+                    <label for="phone">Phone no:</label>
+                    <!-- Changed type to "tel" as "phone number" is invalid in HTML -->
+                    <input type="tel" name="phone" id="phone"> 
+                </div>
+                
+                <!-- Group 5: Profession (Spans across both columns) -->
+                <div class="form-group full-width">
+                    <label for="profession">Profession:</label>
+                    <input type="text" id="profession" name="profession">
+                </div>
+            </div>
+            
+            <input type="submit" value="Submit">
+        </form>
+    </div>
+</body>
+</html>
